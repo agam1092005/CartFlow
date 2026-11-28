@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CartFlow — Minimalist Hinge-inspired monochrome theme */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+  color: #111111;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root {
+  min-height: 100dvh;
+  background: #fafafa;
+}
+
+.cartflow-shell {
+  width: 100%;
+  min-height: 100dvh;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Pulsing mic ring animation (monochrome) */
+.mic-ring {
+  animation: pulse-ring 1.5s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(17,17,17,0.28); transform: scale(1); }
+  50%      { box-shadow: 0 0 0 14px rgba(17,17,17,0);  transform: scale(1.04); }
+}
+
+/* Waveform bars */
+.wave-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: #ffffff;
+  transform-origin: bottom;
+  animation: wave-bar 0.9s ease-in-out infinite;
+}
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.28); opacity: 0.65; }
+  50%      { transform: scaleY(1);    opacity: 1; }
+}
+
+/* Smooth card entry */
+.slide-up-enter {
+  animation: slide-up-anim 0.28s ease-out forwards;
+}
+@keyframes slide-up-anim {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Monochrome confidence badges */
+.conf-high   { @apply bg-neutral-100 text-neutral-800 border border-neutral-200; }
+.conf-medium { @apply bg-neutral-200 text-neutral-900 border border-neutral-300; }
+.conf-low    { @apply bg-neutral-900 text-white border border-neutral-900; }
+
+/* Input focus */
+.transcript-input {
+  resize: none;
+  outline: none;
+}
+.transcript-input:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 1px #111111;
+}
+
+/* Chip buttons */
+.chip {
+  @apply text-xs px-3 py-1.5 rounded-full border font-medium transition-all cursor-pointer;
+  @apply bg-white border-neutral-200 text-neutral-700;
+}
+.chip:hover {
+  @apply bg-neutral-100 border-neutral-400 text-neutral-950;
+}
+.chip-active {
+  @apply bg-neutral-950 border-neutral-950 text-white;
+}
+
+/* Toast / banner */
+.noise-banner {
+  animation: slide-up-anim 0.22s ease-out;
+}
+
+/* Step dots */
+.step-dot {
+  @apply h-1.5 w-2 rounded-full transition-all duration-300;
+}
+.step-dot-active { @apply bg-neutral-950 w-6; }
+.step-dot-done   { @apply bg-neutral-400; }
+.step-dot-idle   { @apply bg-neutral-200; }
+
+/* Minimalist range slider */
+input[type="range"].mono-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e5e5e5;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].mono-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #111111;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
